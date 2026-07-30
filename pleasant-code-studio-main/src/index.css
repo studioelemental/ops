@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------- Semantic tokens ---------------- */
+:root {
+  --page: #f6f7f8;
+  --surface: #ffffff;
+  --surface-2: #f1f3f4;
+  --muted: #f1f3f4;
+  --line: #e7eaec;
+  --ink: #1b2127;
+  --ink-soft: #5b6570;
+  --accent: #7fb0a8;
+  --accent-soft: #edf4f2;
+  --dot: rgba(27, 33, 39, 0.055);
+  --shadow-1: 0 1px 2px rgba(16, 24, 32, 0.04), 0 12px 32px -12px rgba(16, 24, 32, 0.14);
+  --shadow-2: 0 2px 4px rgba(16, 24, 32, 0.05), 0 24px 48px -16px rgba(16, 24, 32, 0.2);
+}
+
+.dark {
+  --page: #0c0f12;
+  --surface: #14181c;
+  --surface-2: #1b2127;
+  --muted: #1e252b;
+  --line: #262e35;
+  --ink: #eceff1;
+  --ink-soft: #93a0ab;
+  --accent: #8dc0b7;
+  --accent-soft: #1a2a27;
+  --dot: rgba(255, 255, 255, 0.045);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --font-display: "Sora", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--page);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--ink);
+  background-color: var(--page);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.font-display {
+  font-family: "Sora", sans-serif;
+}
+
+/* Editorial serif used inside poster/cover compositions */
+.font-editorial {
+  font-family: "Playfair Display", serif;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--page);
+}
+
+/* Soft premium shadows (token driven) */
+.shadow-soft {
+  box-shadow: var(--shadow-1);
+}
+.shadow-lift {
+  box-shadow: var(--shadow-2);
+}
+
+/* Keeps all imagery visually consistent */
+.mono {
+  filter: grayscale(100%) contrast(1.04);
+}
+
+/* Light-surface UI mockups flip in dark mode so they don't glare */
+.dark .mock {
+  filter: grayscale(100%) invert(1) contrast(0.92) brightness(1.05);
+}
+.mock {
+  filter: grayscale(100%) contrast(1.04);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
